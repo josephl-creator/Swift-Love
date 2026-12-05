@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 25% 98%;
+  --foreground: 224 71% 4%;
+  
+  --primary: 262 83% 58%;
+  --primary-foreground: 210 20% 98%;
+  
+  --secondary: 220 14% 94%;
+  --secondary-foreground: 220 9% 46%;
+  
+  --muted: 220 14% 94%;
+  --muted-foreground: 220 9% 46%;
+  
+  --accent: 262 83% 58%;
+  --accent-foreground: 210 20% 98%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 20% 98%;
+
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 262 83% 58%;
+  
+  --radius: 0.75rem;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+.dark {
+  --background: 224 71% 4%;
+  --foreground: 210 20% 98%;
+  
+  --primary: 263 70% 50%;
+  --primary-foreground: 210 20% 98%;
+  
+  --secondary: 215 28% 17%;
+  --secondary-foreground: 210 20% 98%;
+  
+  --muted: 215 28% 17%;
+  --muted-foreground: 217 19% 27%;
+  
+  --accent: 263 70% 50%;
+  --accent-foreground: 210 20% 98%;
+  
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 20% 98%;
+  
+  --border: 215 28% 17%;
+  --input: 215 28% 17%;
+  --ring: 263 70% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Scrollbar for code blocks */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-muted-foreground/30 transition-colors;
+}
+
+/* Code Syntax Highlighting Base */
+code[class*="language-"],
+pre[class*="language-"] {
+  @apply text-sm leading-relaxed;
+}
+
+.glass-panel {
+  @apply bg-white/80 dark:bg-black/80 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xl;
+}
